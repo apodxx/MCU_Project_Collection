@@ -46,6 +46,12 @@
 
 > 实物：上方是插好核心板的面包板，下方从左到右为有源蜂鸣器、DHT11、0.96" OLED、触摸模块、ST-Link V2。
 
+**ST-Link V2（下载调试）**
+
+<img src="hardware/photos/modules/st-link-v2.jpg" width="260">
+
+> SWDIO→PA13、SWCLK→PA14，3.3V/GND 给板子供电；只用它供电时，板子的 5V 引脚没有电。
+
 ## 接线
 
 ![接线图](hardware/wiring.png)

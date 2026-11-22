@@ -42,6 +42,7 @@
 | 360° 旋转编码器 | <img src="hardware/photos/modules/encoder-360.jpg" width="200"> | 三脚 `A` `C` `B`：A→PA1、B→PA2、**C→GND** |
 | 0.96" OLED（I2C） | <img src="hardware/photos/modules/oled-096.jpg" width="220"> | 4 针：`GND` `VCC` `SCL` `SDA`，接 3V3 |
 | LED（任意颜色）+ 330Ω | <img src="hardware/photos/modules/led.jpg" width="260"> | 长脚正极经 330Ω 接 PB5，短脚接 GND |
+| ST-Link V2 | <img src="hardware/photos/modules/st-link-v2.jpg" width="200"> | `SWDIO`→PA13、`SWCLK`→PA14，3.3V/GND 给板子供电 |
 
 > 图片是模块外形参考，不同批次的丝印顺序可能不同，**以实物丝印为准**。
 

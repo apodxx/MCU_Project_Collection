@@ -59,6 +59,22 @@
 | 0.96" OLED（SSD1306，I2C） | 1 | 4 针：VCC/GND/SCL/SDA |
 | ST-Link 下载器 | 1 | 烧录 + 调试 |
 
+### 模块实物
+
+| 模块 | 实物 | 接线要点 |
+| :-- | :-- | :-- |
+| STM32F103C8T6 核心板 | <img src="hardware/photos/modules/stm32f103c8t6.jpg" width="300"> | 找 `A0`、`A1`、`A2`、`PA3`、`PA4`、`PB5`、`B10`、`B11` 丝印 |
+| SG90 舵机 | <img src="hardware/photos/modules/servo-sg90.jpg" width="200"> | 橙线信号→PA0，红线→5V，棕线→GND |
+| 红外避障 FC-51 | <img src="hardware/photos/modules/ir-fc51.jpg" width="230"> | 三针 `VCC` `GND` `OUT`：OUT→PA4，检测到东西输出低电平 |
+| 360° 旋转编码器 | <img src="hardware/photos/modules/encoder-360.jpg" width="190"> | 三脚 `A` `C` `B`：A→PA1、B→PA2、**C→GND** |
+| 触摸模块 TTP223 | <img src="hardware/photos/modules/touch-ttp223.jpg" width="220"> | 丝印 `GND` `I/O` `VCC`：**I/O→PA3** |
+| 有源蜂鸣器 | <img src="hardware/photos/modules/buzzer.jpg" width="220"> | 丝印 `GND` `I/O` `VCC`：**I/O→PB5**，低电平触发 |
+| 0.96" OLED（I2C） | <img src="hardware/photos/modules/oled-096.jpg" width="210"> | 4 针：`GND` `VCC` `SCL` `SDA`，SCL→PB10、SDA→PB11 |
+| ST-Link V2 | <img src="hardware/photos/modules/st-link-v2.jpg" width="200"> | `SWDIO`→PA13、`SWCLK`→PA14，3.3V/GND 给板子供电 |
+
+> 图片是模块外形参考，不同批次的丝印顺序可能不同，**以实物丝印为准**。
+
+
 > ⚠️ **舵机要单独供电**：SG90 堵转电流可达 700mA，ST-Link 的 3.3V 带不动，
 > 还可能把单片机拉复位。USB 供电时舵机接板子 `5V`，用外部电源时必须和板子**共地**。
 

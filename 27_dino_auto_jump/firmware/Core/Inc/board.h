@@ -22,13 +22,13 @@
 #define SERVO_PULSE_MIN_US      500u
 #define SERVO_PULSE_MAX_US      2500u
 #define SERVO_ANGLE_MAX         180u
-#define SERVO_REST_ANGLE        20u     /* 静止：杆离键 5mm */
-#define SERVO_PRESS_ANGLE       55u     /* 按下：压住空格 */
-#define SERVO_HOLD_MS           70u     /* 按压保持时间 */
+#define SERVO_REST_ANGLE        95u     /* 静止：杆离键 5mm（方向反了，改成大角度） */
+#define SERVO_PRESS_ANGLE       5u      /* 按下：压住空格（幅度 90°） */
+#define SERVO_HOLD_MS           80u     /* 按压保持时间 */
 
 /* ---------------------------- 光敏（贴屏） ---------------------------- */
 #define LDR_ADC_CHANNEL         ADC_CHANNEL_4   /* PA4 */
-#define LDR_TRIGGER_DELTA       450u            /* 比白底高多少算暗块 */
+#define LDR_TRIGGER_DELTA       450u            /* 比白底高多少算暗块（300 会误触，退回 450） */
 #define LDR_RELEASE_DELTA       150u            /* 回落多少算离开 */
 #define LDR_DEBOUNCE            2u              /* 连续几次确认 */
 

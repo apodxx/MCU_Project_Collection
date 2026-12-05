@@ -34,6 +34,7 @@ static uint8_t  s_high_cnt;
 static uint16_t s_count;
 static uint16_t s_delay = APP_DELAY_DEFAULT;
 static uint32_t s_cooldown_end;
+static uint32_t s_dev_since;
 static uint32_t s_press_at;
 static uint32_t s_release_at;
 static uint8_t  s_jumping;
@@ -141,35 +142,58 @@ static void ldr_task(void)
     s_baseline = (uint16_t)(((uint32_t)s_baseline * 63u + v) / 64u);
   }
 
-  if (v > (uint16_t)(s_baseline + LDR_TRIGGER_DELTA))
+  /* 有符号偏差：白天仙人掌变“暗”（值变大），黑夜模式整体反色后变“亮”（值变小），
+     所以用绝对值判断，白天/黑夜都能触发。 */
   {
-    if (s_high_cnt < 250u)
-    {
-      s_high_cnt++;
-    }
-    if ((s_high_cnt >= LDR_DEBOUNCE) && (s_obstacle == 0u))
-    {
-      s_obstacle = 1u;
-      s_high_cnt = 0u;
+    int16_t  dev = (int16_t)v - (int16_t)s_baseline;
+    uint16_t adev = (uint16_t)((dev < 0) ? -dev : dev);
 
-      if ((s_press_at == 0u) && (now >= s_cooldown_end))
+    if (adev > LDR_TRIGGER_DELTA)
+    {
+      if (s_dev_since == 0u)
       {
-        s_count++;
-        schedule_press(s_delay);
-        printf("[TRIG] #%u delay=%ums raw=%u base=%u\r\n",
-               (unsigned int)s_count, (unsigned int)s_delay,
-               (unsigned int)v, (unsigned int)s_baseline);
+        s_dev_since = now;
+      }
+
+      /* 偏差持续 500ms 以上：不是仙人掌，是白天/黑夜切换，直接重设基线 */
+      if ((now - s_dev_since) > 500u)
+      {
+        s_baseline = v;
+        s_dev_since = 0u;
+        s_obstacle = 0u;
+        s_high_cnt = 0u;
+        printf("[CAL] global brightness -> base=%u\r\n", (unsigned int)v);
+        return;
+      }
+
+      if (s_high_cnt < 250u)
+      {
+        s_high_cnt++;
+      }
+      if ((s_high_cnt >= LDR_DEBOUNCE) && (s_obstacle == 0u))
+      {
+        s_obstacle = 1u;
+        s_high_cnt = 0u;
+
+        if ((s_press_at == 0u) && (now >= s_cooldown_end))
+        {
+          s_count++;
+          schedule_press(s_delay);
+          printf("[TRIG] #%u delay=%ums raw=%u base=%u\r\n",
+                 (unsigned int)s_count, (unsigned int)s_delay,
+                 (unsigned int)v, (unsigned int)s_baseline);
+        }
       }
     }
-  }
-  else if (v < (uint16_t)(s_baseline + LDR_RELEASE_DELTA))
-  {
-    s_obstacle = 0u;
-    s_high_cnt = 0u;
-  }
-  else
-  {
-    /* 中间区间保持原状态 */
+    else
+    {
+      s_dev_since = 0u;
+      if (adev < LDR_RELEASE_DELTA)
+      {
+        s_obstacle = 0u;
+        s_high_cnt = 0u;
+      }
+    }
   }
 }
 
@@ -334,7 +358,18 @@ void app_init(void)
 
   encoder_init();
   pwm_init();
+
+  /* 上电自检：舵机来回动两下，方便确认接线和供电 */
   servo_set_angle(SERVO_REST_ANGLE);
+  HAL_Delay(300);
+  servo_set_angle(SERVO_PRESS_ANGLE);
+  HAL_Delay(450);
+  servo_set_angle(SERVO_REST_ANGLE);
+  HAL_Delay(300);
+  servo_set_angle(SERVO_PRESS_ANGLE);
+  HAL_Delay(450);
+  servo_set_angle(SERVO_REST_ANGLE);
+
   adc_init();
 
   printf("=== Project 27: Chrome Dino Auto Jump ===\r\n");

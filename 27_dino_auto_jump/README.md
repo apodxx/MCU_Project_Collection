@@ -33,16 +33,18 @@ Chrome 恐龙每 700 分左右会切换一次“黑夜模式”：整个画面�
 
 ## 硬件清单
 
-| 模块 | 数量 | 说明 |
+| 模块 | 实物 | 接线要点 |
 | :-- | :-- | :-- |
-| STM32F103C8T6 最小系统板 | 1 | 蓝色核心板 |
-| 光敏电阻模块 | 1 | AO 接 PA4，贴屏幕用 |
-| SG90 舵机 | 1 | 舵盘装一根杆，压键盘空格 |
-| 旋转编码器（A/C/B） | 1 | 调按压延时 |
-| 触摸模块（TTP223） | 1 | 手动敲一次 / 长按清零 |
-| 0.96" OLED（I2C） | 1 | 显示延时、触发次数、光度、状态 |
-| 有源蜂鸣器 | 1 | 手动敲时的提示音（可选） |
-| ST-Link V2 | 1 | 烧录调试 |
+| STM32F103C8T6 核心板 | <img src="hardware/photos/modules/stm32f103c8t6.jpg" width="300"> | 找 `PA0`、`PA1`、`PA2`、`PA4`、`PB5`、`B10`、`B11` 丝印 |
+| 光敏电阻模块 | <img src="hardware/photos/modules/light-sensor.jpg" width="240"> | 4 针：`VCC` `GND` `DO` `AO`，**用 AO 接 PA4**，DO 空着 |
+| SG90 舵机 | <img src="hardware/photos/modules/servo-sg90.jpg" width="200"> | 橙线信号→PA0，红线→**5V**，棕线→GND |
+| 360° 旋转编码器 | <img src="hardware/photos/modules/encoder-360.jpg" width="190"> | 三脚 `A` `C` `B`：A→PA1、B→PA2、**C→GND** |
+| 0.96" OLED（I2C） | <img src="hardware/photos/modules/oled-096.jpg" width="210"> | 4 针：`GND` `VCC` `SCL` `SDA`，SCL→PB10、SDA→PB11 |
+| ST-Link V2 | <img src="hardware/photos/modules/st-link-v2.jpg" width="200"> | `SWDIO`→PA13、`SWCLK`→PA14，3.3V/GND 给板子供电 |
+
+> 图片是模块外形参考，不同批次丝印顺序可能不同，**以实物丝印为准**。
+>
+> 触摸模块（PA3）和蜂鸣器（PB5）是**可选件**：接上可以按一下手动敲空格、听提示音；不接也不影响自动跳。
 
 ## 接线
 
@@ -53,13 +55,11 @@ Chrome 恐龙每 700 分左右会切换一次“黑夜模式”：整个画面�
 | 舵机 | 橙色（信号） | **PA0**（TIM2_CH1） |
 | 舵机 | 红色 / 棕色 | **5V** / GND |
 | 编码器 | A / B / C | PA1 / PA2 / GND |
-| 触摸 | OUT | PA3 |
-| 触摸 | VCC / GND | 3V3 / GND |
 | OLED | SCL / SDA | PB10 / PB11 |
-| 蜂鸣器 | IN | PB5 |
 | ST-Link | SWDIO / SWCLK | PA13 / PA14 + 3V3/GND |
 
 > 舵机必须接 5V，不能接 3.3V；所有 GND 共地。
+> 可选：触摸 OUT→PA3、蜂鸣器 IN→PB5。
 
 ## 机械安装
 
@@ -73,8 +73,10 @@ Chrome 恐龙每 700 分左右会切换一次“黑夜模式”：整个画面�
 | 操作 | 效果 |
 | :-- | :-- |
 | 编码器转一格 | 延时 ±10ms（0~300ms） |
-| 触摸短按 | 手动敲一次空格（测试舵机行程） |
-| 触摸长按 | 计数清零 + 基线重新采样 |
+| 触摸短按（可选件） | 手动敲一次空格（测试舵机行程） |
+| 触摸长按（可选件） | 计数清零 + 基线重新采样 |
+
+不接触摸模块时，上电直接用编码器调延时即可，自动跳不受影响。
 
 ## 参数（`board.h`）
 
